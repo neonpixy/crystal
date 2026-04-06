@@ -1,0 +1,22 @@
+[package]
+name = "crystal"
+version = "0.1.0"
+edition = "2024"
+description = "GPU-accelerated glass effects library for Omnidea"
+
+[dependencies]
+wgpu = "27"
+bytemuck = { version = "1", features = ["derive"] }
+log = "0.4"
+regalia = { path = "../../../Omninet/Regalia" }
+ab_glyph = "0.2"
+resvg = "0.45"
+
+[dev-dependencies]
+winit = "0.30"
+pollster = "0.4"
+image = "0.25"
+env_logger = "0.11"
+egui = "0.33"
+egui-wgpu = "0.33"
+egui-winit = "0.33"

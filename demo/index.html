@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@omnidea/crystal</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; }
+    body { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: #fff; }
+    #bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; }
+    .glass-canvas { }
+    .glass-canvas.dragging { cursor: grabbing !important; }
+    .controls {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(12px);
+      padding: 12px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); z-index: 10;
+    }
+    .control { display: flex; flex-direction: column; gap: 3px; align-items: center; }
+    .control label { font-size: 11px; opacity: 0.5; }
+    .control input[type="range"] { width: 80px; accent-color: #8b5cf6; }
+    .control input[type="checkbox"] { accent-color: #8b5cf6; width: 16px; height: 16px; }
+    .control input[type="color"] { width: 28px; height: 22px; border: none; background: none; cursor: pointer; }
+    .control .value { font-size: 10px; opacity: 0.35; font-variant-numeric: tabular-nums; }
+    .status { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); font-size: 12px; opacity: 0.4; z-index: 10; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <p class="status" id="status">Initializing...</p>
+  <div class="controls">
+    <div class="control"><label>Frost</label><input type="range" id="frost" min="0" max="100" value="50"><span class="value" id="frost-val">0.50</span></div>
+    <div class="control"><label>Refraction</label><input type="range" id="refraction" min="0" max="100" value="35"><span class="value" id="refraction-val">0.35</span></div>
+    <div class="control"><label>Dispersion</label><input type="range" id="dispersion" min="0" max="100" value="15"><span class="value" id="dispersion-val">0.15</span></div>
+    <div class="control"><label>Splay</label><input type="range" id="splay" min="0" max="100" value="0"><span class="value" id="splay-val">0.00</span></div>
+    <div class="control"><label>Depth</label><input type="range" id="depth" min="0" max="100" value="0"><span class="value" id="depth-val">0.00</span></div>
+    <div class="control"><label>Light Int.</label><input type="range" id="lightIntensity" min="0" max="100" value="60"><span class="value" id="lightIntensity-val">0.60</span></div>
+    <div class="control"><label>Light Angle</label><input type="range" id="lightRotation" min="0" max="100" value="60"><span class="value" id="lightRotation-val">0.60</span></div>
+    <div class="control"><label>Light Band</label><input type="range" id="lightBanding" min="0" max="100" value="50"><span class="value" id="lightBanding-val">0.50</span></div>
+    <div class="control"><label>Edge Width</label><input type="range" id="edgeWidth" min="0" max="100" value="5"><span class="value" id="edgeWidth-val">0.05</span></div>
+    <div class="control"><label>Dome Smooth</label><input type="range" id="domeSmoothing" min="1" max="20" value="5"><span class="value" id="domeSmoothing-val">5</span></div>
+    <div class="control"><label>Dome Scale</label><input type="range" id="domeScale" min="0" max="100" value="50"><span class="value" id="domeScale-val">0.05</span></div>
+    <div class="control">
+      <label>Resonance</label>
+      <input type="checkbox" id="resonance">
+      <span class="value" id="resonance-val">off</span>
+    </div>
+    <div class="control">
+      <label>Tint</label>
+      <input type="color" id="tintColor" value="#8b5cf6">
+      <input type="range" id="tintOpacity" min="0" max="100" value="0" style="width:60px">
+      <span class="value" id="tintOpacity-val">0.00</span>
+    </div>
+  </div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

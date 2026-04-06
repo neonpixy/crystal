@@ -1,0 +1,23 @@
+{
+  "name": "@omnidea/crystal",
+  "version": "0.1.0",
+  "description": "Visual effects toolkit for Omnidea programs. Glass, blur, SDF rendering via WebGPU.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "src/index.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "build:types": "tsc --emitDeclarationOnly --outDir dist/types",
+    "dev": "tsc --watch",
+    "demo": "vite demo"
+  },
+  "license": "LicenseRef-Covenant",
+  "devDependencies": {
+    "@webgpu/types": "^0.1.69",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.0"
+  }
+}
